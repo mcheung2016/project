@@ -4,7 +4,7 @@
 
 - Node.js
 - Express
-- WebSocket
+- WebSocket (`ws`)
 - AngularJS
 
 ## How to Run
@@ -62,6 +62,17 @@ To scale, I would:
 
 This would make the system more scalable and allow all connected clients to stay in sync.
 
+## What I Intentionally Left Out That I Would Add for Production
+
+- authentication and authorization
+- rate limiting
+- persistent storage
+- structured logging and monitoring
+- automated tests
+- stronger input validation
+- configuration management and environment-based settings
+
+These are important in a real application
 
 ## Trade-offs Considered
 
