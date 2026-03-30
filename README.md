@@ -4,7 +4,7 @@
 
 - Node.js
 - Express
-- WebSocket (`ws`)
+- WebSocket
 - AngularJS
 
 ## How to Run
