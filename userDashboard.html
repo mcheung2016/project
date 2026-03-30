@@ -1,0 +1,39 @@
+<div ng-controller="UserDashboardController">
+  <!-- connect this view to the controller so it can access scope variables and functions -->
+  <!-- loading state shown while async data is being fetched -->
+  <div ng-if="loading">Loading users...</div>  
+  <!-- ↑ [12] loading state -->
+
+  <!-- error state displayed if api call fails -->
+  <div ng-if="error">{{ error }}</div>
+  <!-- ↑ [13] error state -->
+
+  <!-- search input -->
+  <!-- ng-model binds input value to scope.searchQuery -->
+  <!-- ng-change triggers filtering logic on each input change -->
+  <input
+    ng-model="searchQuery"
+    ng-change="onSearch()"
+    placeholder="Search users..."
+  >
+   <!-- ↑ [15] triggers on every keystroke -->
+
+  <!-- user list rendering -->
+  <!-- ng-repeat loops through filteredUsers -->
+  <!-- track by user.id improves performance by preventing unnecessary dom re-rendering -->
+  <div ng-repeat="user in filteredUsers track by user.id">
+     <!-- ↑ [14] track by improves performance -->
+    <h3>{{ user.name }}</h3> <!-- data binding for user name -->
+    <p>{{ user.email }}</p> <!-- data binding for user email -->
+
+    <!-- triggers controller function to update user role -->
+    <button ng-click="makeAdmin(user)">Make Admin</button>
+  </div>
+
+  <!-- empty state shown only after loading completes and no users match -->
+  <div ng-if="!loading && filteredUsers.length === 0">
+    No users found
+  </div>
+  <!-- ↑ [12] avoids showing empty state during loading -->
+</div>
+
